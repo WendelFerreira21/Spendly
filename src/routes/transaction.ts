@@ -37,7 +37,7 @@ export async function transactionsRoutes(app: FastifyInstance){
     })
 
     app.get('/summary', {preHandler: [checkSessionId]}, async (request) => {
-      const sessionId = request.cookies;
+      const sessionId = request.cookies.sessionId
       
       const summary = await setupknex('transactions')
       .where('session_id', sessionId)
@@ -70,7 +70,7 @@ export async function transactionsRoutes(app: FastifyInstance){
         await setupknex('transactions').insert({
             id: randomUUID(),
             title,
-            amount: type === 'credit' ? amount : -amount * -1,
+            amount: type === 'credit' ? amount : amount * -1,
             session_id: sessionId,
         })
     
