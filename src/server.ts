@@ -1,15 +1,7 @@
-import fastify from 'fastify';
+import { app } from "./app.js";
 import { env } from './env/index.js';
-import { transactionsRoutes } from './routes/transaction.js';
-import cookie from '@fastify/cookie';
 
-const app = fastify();
 
-app.register(cookie)
-app.register(transactionsRoutes, {
-    prefix: 'transactions'
-});
-  
 app.listen({
     port:env.PORT,
 }).then(() => {
